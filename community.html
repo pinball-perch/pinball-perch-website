@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community & Events | The Pinball Perch</title>
+<meta name="description" content="Pinball & Pints, IFPA tournaments, launch parties, meetups and a pinball league at Three Legged Dog in Port Clinton, OH.">
+<link rel="icon" type="image/png" href="assets/fish.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<header>
+<div class="top"><a href="index.html"><img src="assets/logo.png" alt="The Pinball Perch, Port Clinton, OH"></a></div>
+<nav class="main" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="operating.html">Bars &amp; Restaurants</a></li><li><a href="community.html" aria-current="page">Community &amp; Events</a></li></ul></nav>
+</header>
+<div class="band"><div class="wrap">
+<h1>Community &amp; Events</h1>
+<p>Pinball is better with other people. Come play, meet fellow players and learn the game with us.</p>
+<span class="sticker">Home base: Three Legged Dog, Port Clinton</span>
+</div></div>
+
+<div class="wrap">
+<main>
+<h2 class="first">Home Base</h2>
+<div class="homebase"><img src="assets/three-legged-dog-logo.png" alt="Three Legged Dog logo" onerror="this.style.display='none'"><p class="lead">Three Legged Dog is our headquarters and where all of our events happen. Find it at 116 Madison St, Port Clinton, OH 43452. Drop in any time to play, and keep an eye on our social pages for what&rsquo;s coming up.</p></div>
+
+<h2>What We Do</h2>
+<div class="grid two">
+<div class="card yel"><span class="badge soon">Monthly</span><h3>Pinball &amp; Pints</h3><p>Our monthly pinball night at Three Legged Dog, held the first Tuesday of every month from 7 to 9 p.m. The games are on free play for those two hours, and we hold a High Score Rush contest on each game.</p>
+<p><strong id="nextpp">Next up: first Tuesday of the month</strong></p></div>
+<div class="card sky"><span class="badge pend">Coming winter 2027</span><img class="leaguelogo" src="assets/pc-league.png" alt="Port Clinton Pinball League logo"><h3>Port Clinton Pinball League</h3><p>Our league is starting up this winter. Watch our Instagram and Facebook pages for sign-up details.</p></div>
+<div class="card"><span class="badge out">Occasional</span><h3>IFPA tournaments</h3><p>We host both Open and Women&rsquo;s IFPA tournaments from time to time. None are scheduled right now. Follow us on <a class="tlink" href="https://www.facebook.com/p/The-Pinball-Perch-61578679947807/" target="_blank" rel="noopener">Facebook</a> or <a class="tlink" href="https://www.instagram.com/thepinballperch/" target="_blank" rel="noopener">Instagram</a> to hear first when the next one is announced.</p></div>
+<div class="card"><span class="badge out">Occasional</span><h3>New release launch parties</h3><p>When a big new game arrives, we celebrate. Our Pok&eacute;mon launch party in spring 2026 was a blast.</p></div>
+<div class="card"><span class="badge out">Occasional</span><h3>Informal meetups</h3><p>Casual get-togethers where everyone is welcome, whether you&rsquo;re a seasoned player or have never flipped a flipper.</p></div>
+</div>
+
+<div class="photos" style="margin-top:30px">
+<figure><img src="assets/bar-crowd.jpg" alt="A group of players watching and playing a row of pinball machines at Three Legged Dog" loading="lazy"></figure>
+<figure><img src="assets/events-play.jpg" alt="Two players at pinball machines in front of a sign for a Pok&eacute;mon launch party and women&rsquo;s tournament" style="object-position:center 25%" loading="lazy"></figure>
+</div>
+
+<h2>Stay in the Loop</h2>
+<div class="card hl">
+<p>Dates and details for tournaments, launch parties and the league go up on our social pages first.</p>
+<a class="btn" href="https://www.instagram.com/thepinballperch/" target="_blank" rel="noopener">Instagram</a><a class="btn alt" href="https://www.facebook.com/p/The-Pinball-Perch-61578679947807/" target="_blank" rel="noopener">Facebook</a>
+</div>
+
+<h2>Want Events at Your Place?</h2>
+<div class="card sky">
+<p>If you run a bar or restaurant, we can help with a launch party and casual meetups when pinball comes to your venue. Venues with 3 or more games can host leagues and tournaments too.</p>
+<a class="btn" href="operating.html">Pinball for your venue</a>
+</div>
+</main>
+</div>
+
+<footer><div class="wrap in">
+<img src="assets/fish.png" alt="">
+<div>
+<h2>Contact Us</h2>
+<ul>
+<li>Call or text: <a href="tel:+14196357430">(419) 635-7430</a></li>
+<li>General info: <a href="mailto:info@thepinballperch.com">info@thepinballperch.com</a></li>
+<li>Sean Campbell: <a href="mailto:sean@thepinballperch.com">sean@thepinballperch.com</a></li>
+<li>Kristin Vogel-Campbell: <a href="mailto:kristin@thepinballperch.com">kristin@thepinballperch.com</a></li>
+</ul>
+<p class="copy">&copy; <span id="yr">2026</span> The Pinball Perch, LLC. All rights reserved.</p>
+<p class="social">Follow us: <a href="https://www.instagram.com/thepinballperch/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/p/The-Pinball-Perch-61578679947807/" target="_blank" rel="noopener">Facebook</a></p>
+</div>
+</div></footer>
+<script>
+// Shows the date of the next Pinball & Pints (first Tuesday of the month). Falls back to plain text if anything goes wrong.
+(function(){
+  try {
+    function firstTuesday(y, m){ var d = new Date(y, m, 1); while (d.getDay() !== 2) d.setDate(d.getDate() + 1); return d; }
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = firstTuesday(now.getFullYear(), now.getMonth());
+    if (d < today) d = firstTuesday(now.getFullYear(), now.getMonth() + 1);
+    var n = d.getDate(), v = n % 100, suf = (v >= 11 && v <= 13) ? "th" : ({1:"st", 2:"nd", 3:"rd"}[n % 10] || "th");
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var txt = "Tuesday, " + months[d.getMonth()] + " " + n + suf;
+    document.getElementById("nextpp").textContent = "Next up: " + txt + ", 7 to 9 p.m.";
+  } catch (e) {}
+})();
+try{document.getElementById("yr").textContent=new Date().getFullYear();}catch(e){}
+</script>
+</body>
+</html>
