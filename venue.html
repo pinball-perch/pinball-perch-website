@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinball at Your Venue | The Pinball Perch</title>
+<meta name="description" content="Ask The Pinball Perch about bringing pinball to your bar or restaurant at no cost to you.">
+<link rel="icon" type="image/png" href="assets/fish.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<header>
+<div class="top"><a href="index.html"><img src="assets/logo.png" alt="The Pinball Perch, Port Clinton, OH"></a></div>
+<nav class="main" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="operating.html">Bars &amp; Restaurants</a></li><li><a href="community.html">Community &amp; Events</a></li></ul></nav>
+</header>
+<div class="band"><div class="wrap">
+<h1>Let's Talk Pinball</h1>
+<p>Tell us a little about your venue. We'll get back to you to set up a time to meet and answer any questions.</p>
+</div></div>
+
+<div class="wrap">
+<main>
+<form id="venue" class="rform" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="subject" value="Pinball at our venue">
+<input type="hidden" name="access_key" value="80360aa3-6291-489b-82d1-adc968c918ed">
+<input type="hidden" name="from_name" value="The Pinball Perch website">
+<p class="full note">Fields marked * are required.</p>
+<div><label for="f-name">Your name *</label><input id="f-name" name="Name" type="text" autocomplete="name" required></div>
+<div><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+<div><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
+<div><label for="f-best">Best way to reach you</label><select id="f-best" name="Best way to reach you"><option>Email</option><option>Phone call</option><option>Text</option></select></div>
+<div><label for="f-venue">Venue name *</label><input id="f-venue" name="Venue" type="text" autocomplete="organization" required></div>
+<div><label for="f-town">Town *</label><input id="f-town" name="Town" type="text" autocomplete="address-level2" required></div>
+<div class="full"><label for="f-notes">Anything you'd like us to know?</label><textarea id="f-notes" name="Notes" rows="4"></textarea></div>
+<div class="full"><div class="h-captcha" data-captcha="true"></div>
+<p class="formmsg" role="alert" hidden></p>
+<button class="btn" type="submit">Send message</button>
+<p class="note">Prefer to talk? Call or text <a class="tlink" href="tel:+14196357430">(419) 635-7430</a>.</p></div>
+</form>
+</main>
+</div>
+
+<footer><div class="wrap in">
+<img src="assets/fish.png" alt="">
+<div>
+<h2>Contact Us</h2>
+<ul>
+<li>Call or text: <a href="tel:+14196357430">(419) 635-7430</a></li>
+<li>General info: <a href="mailto:info@thepinballperch.com">info@thepinballperch.com</a></li>
+<li>Sean Campbell: <a href="mailto:sean@thepinballperch.com">sean@thepinballperch.com</a></li>
+<li>Kristin Vogel-Campbell: <a href="mailto:kristin@thepinballperch.com">kristin@thepinballperch.com</a></li>
+</ul>
+<p class="copy">&copy; <span id="yr">2026</span> The Pinball Perch, LLC. All rights reserved.</p>
+<p class="social">Follow us: <a href="https://www.instagram.com/thepinballperch/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/p/The-Pinball-Perch-61578679947807/" target="_blank" rel="noopener">Facebook</a></p>
+</div>
+</div></footer>
+<script src="form.js"></script>
+<script>
+(function(){
+  var f = document.getElementById("venue"), best = document.getElementById("f-best"), phone = document.getElementById("f-phone");
+  best.addEventListener("change", function(){ phone.required = best.value !== "Email"; });
+  setupForm(f, "venue-thanks.html", function(){ return "Venue inquiry: " + f.elements["Venue"].value + ", " + f.elements["Town"].value; });
+})();
+</script>
+<script>
+try{document.getElementById("yr").textContent=new Date().getFullYear();}catch(e){}
+</script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+</body>
+</html>

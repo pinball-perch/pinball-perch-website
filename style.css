@@ -106,3 +106,19 @@ footer .social{margin:14px 0 0}
 }
 .photo figcaption{padding:10px 14px;font-weight:600;font-size:.92rem;border-top:3px solid var(--ink)}
 footer .copy{margin:14px 0 0;font-size:.8rem;opacity:.85}
+
+/* reserve form */
+.rform{display:grid;gap:18px 22px;grid-template-columns:1fr 1fr;margin-top:34px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px 24px}
+.rform>div{min-width:0}
+.rform .full{grid-column:1/-1}
+.rform .note{margin:0}
+.rform div .note{margin-top:18px}
+.rform label{display:block;font-weight:800;font-size:.92rem;margin-bottom:4px}
+.rform input:not([type=hidden]),.rform select,.rform textarea{width:100%;min-height:48px;font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0;padding:9px 12px}
+.rform textarea{display:block;resize:vertical}
+.rform :focus-visible{outline:4px solid var(--coral);outline-offset:1px}
+.rform button.btn{font-family:inherit;font-size:1rem;cursor:pointer;margin:0}
+.rform .h-captcha{margin-bottom:16px}
+.rform .formmsg{margin:0 0 16px;padding:10px 14px;background:var(--coral);border:3px solid var(--ink);font-weight:600}
+.rform button:disabled{opacity:.6;cursor:wait}
+@media(max-width:620px){.rform{grid-template-columns:1fr;padding:18px 16px}}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reserve a Game | The Pinball Perch</title>
+<meta name="description" content="Request a monthly pinball machine rental from The Pinball Perch in Port Clinton, OH.">
+<link rel="icon" type="image/png" href="assets/fish.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+<header>
+<div class="top"><a href="index.html"><img src="assets/logo.png" alt="The Pinball Perch, Port Clinton, OH"></a></div>
+<nav class="main" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="rentals.html">Rentals</a></li><li><a href="operating.html">Bars &amp; Restaurants</a></li><li><a href="community.html">Community &amp; Events</a></li></ul></nav>
+</header>
+<div class="band"><div class="wrap">
+<h1>Reserve a Game</h1>
+<p>Tell us what you'd like and where it's going. We'll get back to you to confirm availability and dates.</p>
+</div></div>
+
+<div class="wrap">
+<main>
+<form id="reserve" class="rform" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="subject" value="Game rental request">
+<input type="hidden" name="access_key" value="b8b133f5-ed4a-4dbe-983c-80827f201e37">
+<input type="hidden" name="from_name" value="The Pinball Perch website">
+<p class="full note">Fields marked * are required.</p>
+<div><label for="f-name">Your name *</label><input id="f-name" name="Name" type="text" autocomplete="name" required></div>
+<div><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+<div><label for="f-phone">Phone</label><input id="f-phone" name="Phone" type="tel" autocomplete="tel"></div>
+<div><label for="f-game">Game *</label><select id="f-game" name="Game" required><option value="">Choose a game</option><option>Not sure yet</option></select></div>
+<div><label for="f-start">Desired start date *</label><input id="f-start" name="Desired start date" type="date" required></div>
+<div><label for="f-type">Home, business or Airbnb? *</label><select id="f-type" name="Location type" required><option value="">Choose one</option><option>Home</option><option>Business</option><option>Airbnb</option></select></div>
+<div class="full"><label for="f-addr">Delivery address *</label><input id="f-addr" name="Delivery address" type="text" autocomplete="street-address" required></div>
+<div class="full"><label for="f-setup">Where you'd like the game set up *</label><input id="f-setup" name="Where to set up" type="text" placeholder="Living room, basement, break room..." required></div>
+<div class="full"><label for="f-notes">Anything else?</label><textarea id="f-notes" name="Notes" rows="4"></textarea></div>
+<div class="full"><div class="h-captcha" data-captcha="true"></div>
+<p class="formmsg" role="alert" hidden></p>
+<button class="btn" type="submit">Send request</button>
+<p class="note">All rentals have a 2 month minimum. This is a request, not a final booking. Prefer to talk? Call or text <a class="tlink" href="tel:+14196357430">(419) 635-7430</a>.</p></div>
+</form>
+</main>
+</div>
+
+<footer><div class="wrap in">
+<img src="assets/fish.png" alt="">
+<div>
+<h2>Contact Us</h2>
+<ul>
+<li>Call or text: <a href="tel:+14196357430">(419) 635-7430</a></li>
+<li>General info: <a href="mailto:info@thepinballperch.com">info@thepinballperch.com</a></li>
+<li>Sean Campbell: <a href="mailto:sean@thepinballperch.com">sean@thepinballperch.com</a></li>
+<li>Kristin Vogel-Campbell: <a href="mailto:kristin@thepinballperch.com">kristin@thepinballperch.com</a></li>
+</ul>
+<p class="copy">&copy; <span id="yr">2026</span> The Pinball Perch, LLC. All rights reserved.</p>
+<p class="social">Follow us: <a href="https://www.instagram.com/thepinballperch/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/p/The-Pinball-Perch-61578679947807/" target="_blank" rel="noopener">Facebook</a></p>
+</div>
+</div></footer>
+<script src="games.js"></script>
+<script src="form.js"></script>
+<script>
+(function(){
+  var f = document.getElementById("reserve"), sel = document.getElementById("f-game");
+  var want = new URLSearchParams(location.search).get("game");
+  GAMES.forEach(function(g){
+    if (g.status !== "available" && g.status !== "soon") return;
+    var o = new Option(g.name + (g.status === "soon" ? " (available " + g.until + ")" : ""), g.name);
+    sel.insertBefore(o, sel.lastElementChild);
+    if (g.name === want) sel.value = g.name;
+  });
+  var d = new Date();
+  document.getElementById("f-start").min = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  setupForm(f, "reserve-thanks.html", function(){ return "Rental request: " + sel.value + " (" + f.elements["Name"].value + ")"; });
+})();
+</script>
+<script>
+try{document.getElementById("yr").textContent=new Date().getFullYear();}catch(e){}
+</script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+</body>
+</html>

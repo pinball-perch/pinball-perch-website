@@ -18,7 +18,7 @@
 <h1>Monthly Pinball Rentals</h1>
 <p>Bring the arcade home. Rent a real pinball machine by the month, delivered and set up for you.</p>
 <span class="sticker">Small business &middot; Locally owned &amp; operated in Port Clinton, OH</span><br>
-<a class="btn" href="mailto:info@thepinballperch.com?subject=Game%20rental%20request&body=Hi%21%20I%27d%20like%20to%20reserve%20a%20game.%0A%0AName%3A%0AGame%3A%0ADesired%20start%20date%3A%0ADelivery%20address%3A%0AWhere%20you%27d%20like%20the%20game%20set%20up%3A%0AHome%2C%20business%20or%20Airbnb%3A%0A">Reserve a game</a>
+<a class="btn" href="reserve.html">Reserve a game</a>
 </div></div>
 
 <div class="wrap">
@@ -30,7 +30,7 @@
 <h2>How It Works</h2>
 <div class="steps">
 <div class="step"><h3>Pick a game</h3><p>Choose from the games above.</p></div>
-<div class="step"><h3>Reserve it</h3><p>Send us a quick email and we'll confirm availability and dates.</p></div>
+<div class="step"><h3>Reserve it</h3><p>Fill out our short request form and we'll confirm availability and dates.</p></div>
 <div class="step"><h3>We deliver &amp; set up</h3><p>We bring it, set it up and level it, and put it on free play.</p></div>
 <div class="step"><h3>Play!</h3><p>When the rental ends, we pick it up, or extend the rental if you want to continue the fun!</p></div>
 </div>
@@ -74,20 +74,8 @@
 <p class="social">Follow us: <a href="https://www.instagram.com/thepinballperch/" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://www.facebook.com/p/The-Pinball-Perch-61578679947807/" target="_blank" rel="noopener">Facebook</a></p>
 </div>
 </div></footer>
+<script src="games.js"></script>
 <script>
-// EDIT THIS LIST. status: "available", "soon" (put the date in until), "pending" (shows "Rental pending"), or "rented" (until = return date).
-// rating: Pinside rating number, or null to show a dash.
-var GAMES = [
-  {name:"Stranger Things",                         status:"available", until:"",          price:200, year:2019, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/stranger-things/", rating:8.0, img:"bg-stranger-things.jpg"},
-  {name:"Pulp Fiction",                            status:"available", until:"",          price:200, year:2023, company:"Chicago Gaming Company", rating:8.4, img:"bg-pulp-fiction.jpg"},
-  {name:"NBA Fastbreak",                           status:"available", until:"",          price:150, year:1997, company:"Bally",               rating:7.8, img:"bg-nba-fastbreak.jpg"},
-  {name:"King Kong",                               status:"soon",      until:"Early 2027", price:200, year:2025, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/king-kong/", rating:8.5, img:"bg-king-kong.jpg"},
-  {name:"Dungeons & Dragons",                      status:"soon",      until:"Early 2027", price:200, year:2025, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/dungeons-dragons/", rating:8.4, img:"bg-dungeons-dragons.jpg"},
-  {name:"Fallout",                                 status:"pending",   until:"",          price:300, year:2026, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/fallout/", rating:8.2, img:"bg-fallout.jpg"},
-  {name:"Transformers: More Than Meets the Eye",   status:"soon",      until:"Early 2027", price:200, year:2026, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/transformers-more-than-meets-the-eye/", rating:8.1, img:"bg-transformers.jpg"},
-  {name:"John Wick",                               status:"soon",      until:"Early 2027", price:200, year:2024, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/john-wick/", rating:7.8, img:"bg-john-wick.jpg"},
-  {name:"Star Wars: Fall of the Empire",           status:"pending",   until:"",          price:200, year:2025, company:"Stern",               edition:"Pro", url:"https://sternpinball.com/game/star-wars-fall-of-the-empire/", rating:7.4, img:"bg-star-wars-fote.jpg"}
-];
 var grid = document.getElementById("games");
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 GAMES.forEach(function(g){
@@ -109,7 +97,7 @@ GAMES.forEach(function(g){
   var rb;
   if (g.status === "available" || g.status === "soon") {
     rb = el("a", "btn small", "Reserve");
-    rb.href = "mailto:info@thepinballperch.com?subject=" + encodeURIComponent("Rental request: " + g.name) + "&body=" + encodeURIComponent("Hi! I'd like to reserve " + g.name + ".\n\nName:\nDesired start date:\nDelivery address:\nWhere you'd like the game set up:\nHome, business or Airbnb:\n");
+    rb.href = "reserve.html?game=" + encodeURIComponent(g.name);
   } else {
     rb = el("span", "btn small disabled", "Reserve"); rb.setAttribute("aria-disabled", "true"); rb.title = "Rental pending";
   }
